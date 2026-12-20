@@ -6,6 +6,6 @@ window.EAP_CFG = {
   "prix_note": "Prix de lancement : 13 mois d'accès, mises à jour comprises",
   "whatsapp": "212777761058",
   "whatsapp_affiche": "",
-  "api": "",
+  "api": "https://script.google.com/macros/s/AKfycbxfA-fzzkNQLYWND9Wy8vA0RPk7BGLFnPWaX7-ziYrG6dTfltT_BO4w_euc1cbSzg0XpA/exec",
   "lancement": true
 };
