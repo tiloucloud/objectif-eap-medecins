@@ -3,9 +3,9 @@
 // api : adresse du serveur de statistiques et d'activation (laisser vide pour le désactiver)
 window.EAP_CFG = {
   "prix": "249 DH",
-  "prix_note": "Accès complet, mises à jour comprises",
+  "prix_note": "Prix de lancement : 13 mois d'accès, mises à jour comprises",
   "whatsapp": "212777761058",
   "whatsapp_affiche": "",
   "api": "",
-  "lancement": false
+  "lancement": true
 };

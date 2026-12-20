@@ -1,5 +1,5 @@
 // Objectif EAP Médical : fonctionnement hors connexion
-const CACHE = 'objectif-eap-med-caa56d4647';
+const CACHE = 'objectif-eap-med-85078aeb09';
 const FILES = ["./", "acheter.html", "config.js", "data/codes.json", "data/premium.json", "fonts/Inter-latin-1.woff2", "fonts/Inter-latin-ext-0.woff2", "fonts/PlusJakartaSans-latin-3.woff2", "fonts/PlusJakartaSans-latin-ext-2.woff2", "fonts/fonts.css", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-48.png", "icons/icon-512.png", "icons/icon-96.png", "icons/maskable-512.png", "img/apercu.png", "img/logo.png", "index.html", "manifest.webmanifest"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
