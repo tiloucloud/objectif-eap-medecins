@@ -4,9 +4,9 @@
 window.EAP_CFG = {
   "prix": "149 DH",
   "prix_barre": "249 DH",
-  "offre_fin": "2026-12-28",
-  "offre_fin_txt": "28 décembre 2026",
-  "offre_fin_ar": "28 دجنبر 2026",
+  "offre_fin": "2027-01-07",
+  "offre_fin_txt": "7 janvier 2027",
+  "offre_fin_ar": "7 يناير 2027",
   "prix_note": "Prix de lancement : 13 mois d'accès, mises à jour comprises",
   "whatsapp": "212777761058",
   "whatsapp_affiche": "",
