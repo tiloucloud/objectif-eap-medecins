@@ -48,10 +48,12 @@ button:disabled{opacity:.45;cursor:default}
 /* Accueil */
 #welcome{min-height:100svh;background:radial-gradient(120% 50% at 50% 0%,light-dark(#ffe2c2,#3b2414) 0%,transparent 72%),radial-gradient(90% 40% at 100% 100%,light-dark(#ffd9d2,#3a1a1c) 0%,transparent 70%),light-dark(#fff6ec,#17110d);padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
 #welcome .w{max-width:440px;margin:0 auto;display:grid;gap:12px}
-#welcome .w>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
+#welcome .w>*,#welcome .wl>*,#welcome .wr>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
 #welcome .w>*:nth-child(2){animation-delay:.06s}#welcome .w>*:nth-child(3){animation-delay:.12s}#welcome .w>*:nth-child(4){animation-delay:.18s}#welcome .w>*:nth-child(5){animation-delay:.24s}#welcome .w>*:nth-child(6){animation-delay:.3s}#welcome .w>*:nth-child(7){animation-delay:.36s}
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
-@media(prefers-reduced-motion:reduce){#welcome .w>*{animation:none}}
+#welcome .wl>*:nth-child(1){animation-delay:.06s}#welcome .wl>*:nth-child(2){animation-delay:.12s}#welcome .wl>*:nth-child(3){animation-delay:.18s}#welcome .wr>*:nth-child(1){animation-delay:.24s}#welcome .wr>*:nth-child(2){animation-delay:.3s}#welcome .wr>*:nth-child(n+3){animation-delay:.36s}
+#welcome .wl,#welcome .wr{display:contents;animation:none}
+@media(prefers-reduced-motion:reduce){#welcome .w>*,#welcome .wl>*,#welcome .wr>*{animation:none}}
 .wh{background:#fffdf9;border-radius:24px;padding:14px 18px 18px;text-align:center;box-shadow:0 1px 2px rgba(90,50,20,.06),0 14px 34px rgba(180,90,30,.14);border:1px solid #f6e4cf;color:#0f201d}
 .wh img{mix-blend-mode:multiply}
 .wh .whi{display:inline-block;max-width:none;margin:0 0 2px;padding:4px 12px;border-radius:999px;background:#ffedd5;color:#9a3412;font-size:12.5px;font-weight:700;line-height:1.3}
@@ -435,7 +437,34 @@ button.wprice{display:block;width:100%;font:inherit;text-align:start;cursor:poin
 @media(prefers-reduced-motion:reduce){#inst .ii{animation:none}}
 .wml{display:flex;align-items:center;gap:12px;margin-top:10px;text-decoration:none;color:light-dark(#134e4a,#ccfbf1);background:linear-gradient(135deg,light-dark(#e0f2fe,#0c2f3a),light-dark(#f0fdfa,#0f2a2a));border:1px solid light-dark(#bae6fd,#1e4b55);border-radius:18px;padding:12px 14px;font-size:14px;line-height:1.35}.wml .b{flex:none;width:40px;height:40px;border-radius:50%;background:#0f766e;display:grid;place-items:center;box-shadow:0 4px 10px rgba(15,118,110,.35)}.wml .b svg{width:24px;height:24px}.wml b{display:block;font-size:15px;word-break:break-all}
 .focus{position:relative;overflow:hidden;border-radius:20px;padding:16px 16px 14px;color:#ecfdf5;text-align:center;background:radial-gradient(90% 70% at 100% 0%,rgba(251,191,36,.22),transparent 60%),linear-gradient(150deg,#0b3b36,#0f5a52 55%,#0d4741);border:1.5px solid rgba(251,191,36,.55);box-shadow:0 10px 26px rgba(0,0,0,.22)}.focus .fsv{display:block;width:100%;max-width:300px;height:auto;margin:0 auto 6px}.focus .fk{display:inline-block;padding:4px 11px;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#2b1700;font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}.focus h2{margin:8px 0 6px;font:800 21px/1.25 "Plus Jakarta Sans",system-ui,sans-serif;color:#fff}.focus p{margin:0;font-size:14.5px;line-height:1.5;color:#d1fae5}.focus .far{margin-top:8px;font-size:15px;line-height:1.6;color:#fde68a}
-#wpv{white-space:nowrap}.pold{font-size:.58em;font-weight:700;opacity:.8;text-decoration-line:line-through;text-decoration-thickness:2px;margin-inline-end:6px;white-space:nowrap}.woffre{margin:8px 2px 0;font-size:13px;line-height:1.45;font-weight:700;color:light-dark(#b45309,#fbbf24)}.woffre span{display:block;margin-top:2px;font-size:13.5px}</style>
+#wpv{white-space:nowrap}.pold{font-size:.58em;font-weight:700;opacity:.8;text-decoration-line:line-through;text-decoration-thickness:2px;margin-inline-end:6px;white-space:nowrap}.woffre{margin:8px 2px 0;font-size:13px;line-height:1.45;font-weight:700;color:light-dark(#b45309,#fbbf24)}.woffre span{display:block;margin-top:2px;font-size:13.5px}
+/* Ordinateur : affichage large */
+@media(min-width:1024px){
+#welcome{padding:24px 32px 32px}
+#welcome .w{max-width:1160px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 28px;align-items:start}
+#welcome .wthm,#welcome .wdisc{grid-column:1/-1}
+#welcome .wdisc{max-width:760px;margin:4px auto 0}
+#welcome .wl,#welcome .wr{display:grid;gap:16px;align-content:start}
+#welcome .wl{position:sticky;top:20px}
+main,footer{max-width:1200px}
+.top .in{max-width:1136px}
+main{padding:28px 32px calc(110px + env(safe-area-inset-bottom))}
+footer{padding:0 32px}
+.choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+.topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stats{gap:14px}
+.tabbar .in{max-width:720px}
+.qcard{padding:26px 30px}
+#opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+.les{padding:8px 32px 22px}
+}
+.top .hl{display:flex;align-items:center;gap:8px;min-width:0}
+.bck{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:6px 12px 6px 7px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.45);flex:none}
+.bck svg{width:20px;height:20px;stroke-width:2.6}
+.bck:active{transform:scale(.96)}
+@media(max-width:479px){.hl:has(#bck:not([hidden])) .brand>span{display:none}}
+@media(max-width:379px){.bck span{display:none}.bck{padding:6px 8px}}
+</style>
 </head>
 <body>
 <div id="inst" hidden role="region" aria-label="Installer l'application"><div class="ib">
@@ -446,6 +475,7 @@ button.wprice{display:block;width:100%;font:inherit;text-align:start;cursor:poin
 </div><div class="is" id="instS" hidden></div></div>
 <section id="welcome"><div class="w">
  <button class="wthm" id="wthm" type="button"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span>Mode clair</span></button>
+ <div class="wl">
  <div class="wh">
   <img src="img/logo.png" alt="Objectif EAP, médecins, pharmaciens et chirurgiens-dentistes" width="640" height="556">
   <p class="whi">Bienvenue ! Votre réussite commence ici</p>
@@ -463,6 +493,8 @@ button.wprice{display:block;width:100%;font:inherit;text-align:start;cursor:poin
    <li class="zbi"><svg viewBox="0 0 92 80" aria-hidden="true"><defs><linearGradient id="wzg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><ellipse cx="46" cy="74" rx="26" ry="4" fill="#92400e" opacity=".12"/><rect x="18" y="12" width="56" height="54" rx="15" fill="url(#wzg)"/><rect x="18" y="12" width="56" height="20" rx="15" fill="#fff" opacity=".25"/><path d="M46 21l4.4 9.2 10.1 1.2-7.5 6.9 2 10L46 43.4l-9 4.9 2-10-7.5-6.9 10.1-1.2z" fill="#fff"/><rect x="30" y="54" width="32" height="4.5" rx="2.2" fill="#fff" opacity=".9"/><path class="spk" d="M76 6v8M76 22v0M72 10h8" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/><circle cx="14" cy="60" r="2.6" fill="#fbbf24"/></svg><b lang="ar">الزبدة</b><small>l'essentiel en 3 langues</small></li>
   </ul>
  </section>
+ </div>
+ <div class="wr">
  <section class="wint" aria-label="Présentation">
   <h2>Ce que vous trouverez ici</h2>
   <p class="wlead" id="wlead">Une préparation complète à l'EAP : des fiches de cours claires, des QCM corrigés et expliqués, et des examens blancs chronométrés, pour la partie commune et votre profession. Tout tient dans votre téléphone et fonctionne même sans connexion.</p>
@@ -489,10 +521,11 @@ button.wprice{display:block;width:100%;font:inherit;text-align:start;cursor:poin
  <p class="wlist" id="wlist"></p></div>
  <div class="wq"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="40" cy="26" r="11" fill="#fbbf24"/><path d="M40 8v4M54 14l-3 3M58 26h-4M26 14l3 3" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/><path d="M2 58 24 26l12 16 6-7 20 23z" fill="#0f766e"/><path d="M24 26l-6 9 5-2 3 3 3-3 3 2z" fill="#fff"/><path d="M24 26V9" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round"/><path d="M24 9h12l-3 4 3 4H24z" fill="#e11d48"/></svg><p>« Chaque question révisée aujourd'hui est un point gagné le jour de l'examen. »<span>Votre objectif est à portée de main. Vous pouvez le faire !</span></p></div>
  <a class="wwa" id="wwa" hidden target="_blank" rel="noopener"><span class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-4.9 0-8.8 3.4-8.8 7.7 0 2.4 1.2 4.5 3.2 5.9l-.7 3.4 3.6-1.9c.9.2 1.8.3 2.7.3 4.9 0 8.8-3.4 8.8-7.7S16.9 3.2 12 3.2z" fill="#fff"/><circle cx="8.2" cy="11" r="1.3" fill="#16a34a"/><circle cx="12" cy="11" r="1.3" fill="#16a34a"/><circle cx="15.8" cy="11" r="1.3" fill="#16a34a"/></svg></span><span>Une question avant de commencer ?<b>Écrivez-nous sur WhatsApp</b></span></a>
+ </div>
  <p class="wdisc">Fait avec soin pour accompagner les médecins, pharmaciens et chirurgiens-dentistes vers le grade exceptionnel et le hors grade. Outil indépendant, sans lien avec le ministère de la Santé ; vos révisions restent privées (mesure d'audience anonyme uniquement).</p>
 </div></section>
 <div id="app" hidden>
-<header class="top"><div class="in"><button class="brand" id="brand" aria-label="Accueil"><img class="logo" src="icons/icon-96.png" alt=""><span>Objectif EAP <small style="font-weight:600;opacity:.8">Médical</small></span></button><div class="hr"><button id="thm" class="thm" type="button"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span>Clair</span></button><button id="pill" hidden aria-label="Minuteur de révision"></button><a id="hwa" class="hwa" hidden target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-4.9 0-8.8 3.4-8.8 7.7 0 2.4 1.2 4.5 3.2 5.9l-.7 3.4 3.6-1.9c.9.2 1.8.3 2.7.3 4.9 0 8.8-3.4 8.8-7.7S16.9 3.2 12 3.2z" fill="#fff"/><circle cx="8.2" cy="11" r="1.3" fill="#16a34a"/><circle cx="12" cy="11" r="1.3" fill="#16a34a"/><circle cx="15.8" cy="11" r="1.3" fill="#16a34a"/></svg><span>Aide</span></a></div></div></header>
+<header class="top"><div class="in"><div class="hl"><button id="bck" class="bck" type="button" hidden aria-label="Page précédente"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Précédent</span></button><button class="brand" id="brand" aria-label="Accueil"><img class="logo" src="icons/icon-96.png" alt=""><span>Objectif EAP <small style="font-weight:600;opacity:.8">Médical</small></span></button></div><div class="hr"><button id="thm" class="thm" type="button"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span>Clair</span></button><button id="pill" hidden aria-label="Minuteur de révision"></button><a id="hwa" class="hwa" hidden target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-4.9 0-8.8 3.4-8.8 7.7 0 2.4 1.2 4.5 3.2 5.9l-.7 3.4 3.6-1.9c.9.2 1.8.3 2.7.3 4.9 0 8.8-3.4 8.8-7.7S16.9 3.2 12 3.2z" fill="#fff"/><circle cx="8.2" cy="11" r="1.3" fill="#16a34a"/><circle cx="12" cy="11" r="1.3" fill="#16a34a"/><circle cx="15.8" cy="11" r="1.3" fill="#16a34a"/></svg><span>Aide</span></a></div></div></header>
 <main>
 <section id="home"></section>
 <section id="quiz" hidden></section>
@@ -627,7 +660,25 @@ async function sendMsg(){
 }
 
 /* ---------- Écrans ---------- */
+/* ---------- Bouton Précédent (pile des écrans) ---------- */
+let scr={k:'w'},hist=[],bckT=0;
+const sameScr=(a,b)=>!!a&&!!b&&a.k===b.k&&a.m===b.m&&a.t===b.t;
+function mark(n){
+  if(sameScr(scr,n))return;
+  if(scr.k!=='q'){if(sameScr(hist[hist.length-1],n))hist.pop();else{hist.push(scr);if(hist.length>40)hist.shift()}}
+  scr=n;updBck();
+}
+function updBck(){const b=$('bck');if(b)b.hidden=!(hist.length||scr.k==='q')}
+function goBack(){
+  if(scr.k==='q'&&examEnd){if(Date.now()-bckT>4000){bckT=Date.now();toast('Touchez encore Précédent pour abandonner l\'examen.');return}}
+  bckT=0;examEnd=0;
+  const p=hist.pop()||{k:'h',m:'M'};scr=p;updBck();
+  if(p.k==='w'){hist=[];$('app').hidden=true;$('welcome').hidden=false;window.scrollTo(0,0)}
+  else if(p.k==='l')lesson(p.t);
+  else{setMode(p.m);renderHome()}
+}
 function renderHome(){
+  mark({k:'h',m:mode});
   examEnd=0;quiz.hidden=true;home.hidden=false;chrome(false);window.scrollTo(0,0);anim(home);
   if(mode==='M'){
     const TQ=tQ(),TT=tTop(),TN=tN(),ok=okCount(TQ),h=new Date().getHours(),dl=daysLeft();
@@ -671,7 +722,7 @@ function renderHome(){
     <p class="hint" style="margin:6px 0 0">Entraînement de connaissances : dans les sujets retrouvés, l'épreuve officielle est une rédaction de 3 heures (voir la fiche « Rédaction »).</p></div>
     <div class="row"><button class="pri" id="go">Commencer l'examen</button><button id="bkT">Retour à la banque</button></div>`;
     $('dur').onchange=e=>{meta.dur=+e.target.value;saveM()};
-    $('go').onclick=()=>{set=shuffle(TQ).slice(0,n);i=0;ans=set.map(()=>[]);examEnd=Date.now()+meta.dur*60000;warned=0;home.hidden=true;quiz.hidden=false;chrome(true);showExam()};
+    $('go').onclick=()=>{mark({k:'q'});set=shuffle(TQ).slice(0,n);i=0;ans=set.map(()=>[]);examEnd=Date.now()+meta.dur*60000;warned=0;home.hidden=true;quiz.hidden=false;chrome(true);showExam()};
     $('bkT').onclick=()=>{setMode('T');renderHome()};
   }else if(mode==='P'){renderPick()}else if(mode==='U'){renderUnlock()}else if(mode==='K'){renderContact()}else{renderTimer()}
   home.querySelectorAll('.trial').forEach(b=>b.onclick=goUnlock);
@@ -680,6 +731,7 @@ function renderHome(){
   home.querySelectorAll('.seg [data-tr]').forEach(b=>b.onclick=()=>{if(b.dataset.tr==='C'){setTrack('C');renderHome()}else if(meta.spec&&meta.track==='C'){setTrack(meta.spec);renderHome()}else{pickBack='M';setMode('P');renderHome()}});
 }
 function lesson(t){
+  mark({k:'l',t});
   home.hidden=true;quiz.hidden=false;chrome(false);anim(quiz);
   meta.read[t]=1;saveM();
   const TT=tTop().includes(t)?tTop():topics,n=Q.filter(q=>q.t===t).length,k=TT.indexOf(t);
@@ -694,23 +746,27 @@ function lesson(t){
 }
 
 /* ---------- Entraînement ---------- */
-function start(s){set=s;i=0;ans=[];home.hidden=true;quiz.hidden=false;chrome(true);show()}
+function start(s){mark({k:'q'});set=s;i=0;ans=[];home.hidden=true;quiz.hidden=false;chrome(true);show()}
 const optsHTML=(q,sel)=>q.o.map((o,k)=>`<label class="opt" data-k="${k}"><input type="checkbox" value="${k}" ${sel&&sel.includes(k)?'checked':''}><span><b class="lt">${String.fromCharCode(65+k)}</b>${esc(o)}</span></label>`).join('');
 function show(){
   const q=set[i];checked=false;anim(quiz);window.scrollTo(0,0);
   quiz.innerHTML=`<div class="qhead"><div class="meta"><span>${esc(q.t)}</span><span>${i+1} / ${set.length}</span></div><div class="bar qbar"><i style="width:${Math.round(i/set.length*100)}%"></i></div></div>
   <div class="card qcard"><p class="q">${esc(q.q)}</p><p class="hint">Cochez la ou les bonnes réponses.</p><div id="opts">${optsHTML(q)}</div><div id="fb"></div>
-  <div class="row"><button class="pri" id="act">Valider</button><button id="quit" class="ghost">Quitter</button></div></div>`;
-  $('quit').onclick=renderHome;$('act').onclick=act;
+  <div class="row"><button id="prev" ${i?'':'disabled'}>Précédente</button><button class="pri" id="act">Valider</button><button id="quit" class="ghost">Quitter</button></div></div>`;
+  $('quit').onclick=renderHome;$('act').onclick=act;$('prev').onclick=()=>{if(i){i--;show()}};
+  if(ans[i])reveal(q,ans[i]);
+}
+function reveal(q,p){
+  checked=true;const good=same(p,q.a);
+  quiz.querySelectorAll('.opt').forEach(l=>{const k=+l.dataset.k,x=l.querySelector('input');x.checked=p.includes(k);x.disabled=true;if(q.a.includes(k))l.classList.add('good');else if(p.includes(k))l.classList.add('bad')});
+  $('fb').innerHTML=`<div class="exp"><strong class="${good?'ok':'ko'}">${good?'Juste':'Faux'}</strong> · Réponse : ${q.a.map(k=>String.fromCharCode(65+k)).join(', ')}<br>${esc(q.e)}</div>`;
+  $('act').textContent=i+1<set.length?'Suivante':'Terminer';
 }
 function picked(){return [...quiz.querySelectorAll('#opts input:checked')].map(x=>+x.value)}
 function act(){
   const q=set[i];
   if(!checked){
-    const p=picked();if(!p.length){toast('Cochez au moins une réponse.');return}checked=true;const good=same(p,q.a);st[q.id]=good?1:0;save();
-    quiz.querySelectorAll('.opt').forEach(l=>{const k=+l.dataset.k;l.querySelector('input').disabled=true;if(q.a.includes(k))l.classList.add('good');else if(p.includes(k))l.classList.add('bad')});
-    $('fb').innerHTML=`<div class="exp"><strong class="${good?'ok':'ko'}">${good?'Juste':'Faux'}</strong> · Réponse : ${q.a.map(k=>String.fromCharCode(65+k)).join(', ')}<br>${esc(q.e)}</div>`;
-    $('act').textContent=i+1<set.length?'Suivante':'Terminer';
+    const p=picked();if(!p.length){toast('Cochez au moins une réponse.');return}ans[i]=p;st[q.id]=same(p,q.a)?1:0;save();reveal(q,p);
   }else if(++i<set.length)show();else{
     const ok=set.filter(q=>st[q.id]===1).length;anim(quiz);
     quiz.innerHTML=`<div class="card rescard">${TRO}<h2>Série terminée</h2><div class="big">${ok} / ${set.length}</div><p class="sub">${ok/set.length>=.7?'Très bon travail, continuez ainsi !':'Chaque erreur corrigée aujourd\'hui est un point gagné demain.'}</p><div class="row" style="justify-content:center"><button class="pri" id="bk">Retour aux thèmes</button></div></div>${trialBanner()}`;
@@ -811,7 +867,7 @@ function wFill(){
 wFill();
 $('go1').onclick=()=>enter('M');
 document.querySelectorAll('#welcome [data-tr]').forEach(b=>b.onclick=()=>{if(b.dataset.tr==='C'){setTrack('C');enter('M')}else if(meta.spec){setTrack(meta.spec);enter('M')}else{pickBack='M';enter('P')}});
-$('brand').onclick=()=>{setMode('M');renderHome()};
+$('brand').onclick=()=>{setMode('M');renderHome()};$('bck').onclick=goBack;
 pill.onclick=()=>{if(examEnd)return;setMode('S');renderHome()};
 tabbar.querySelectorAll('button').forEach(b=>b.onclick=()=>{setMode(b.dataset.m);renderHome()});
 (()=>{const ok=okCount(Q),dl=daysLeft(),j=$('wjj');

@@ -82,7 +82,8 @@ html:not([data-theme=light]) .qmi{background:rgba(37,211,102,.12);border-color:r
 @media(prefers-reduced-motion:reduce){#inst .ii{animation:none}}
 .mail{margin:12px 0 0;text-align:center;font-size:14.5px}.mail a{display:inline-block;font-weight:700}
 .focus{margin:0 0 16px;position:relative;overflow:hidden;border-radius:20px;padding:16px 16px 14px;color:#ecfdf5;text-align:center;background:radial-gradient(90% 70% at 100% 0%,rgba(251,191,36,.22),transparent 60%),linear-gradient(150deg,#0b3b36,#0f5a52 55%,#0d4741);border:1.5px solid rgba(251,191,36,.55);box-shadow:0 10px 26px rgba(0,0,0,.22)}.focus .fsv{display:block;width:100%;max-width:300px;height:auto;margin:0 auto 6px}.focus .fk{display:inline-block;padding:4px 11px;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#2b1700;font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}.focus h2{margin:8px 0 6px;font:800 21px/1.25 "Plus Jakarta Sans",system-ui,sans-serif;color:#fff}.focus p{margin:0;font-size:14.5px;line-height:1.5;color:#d1fae5}.focus .far{margin-top:8px;font-size:15px;line-height:1.6;color:#fde68a}
-.pold{font-size:.58em;font-weight:700;opacity:.8;text-decoration-line:line-through;text-decoration-thickness:2px;margin-inline-end:6px;white-space:nowrap}.offre{margin:8px 2px 0;font-size:13px;line-height:1.45;font-weight:700;color:light-dark(#b45309,#fbbf24)}.offre span{display:block;margin-top:2px;font-size:13.5px}</style>
+.pold{font-size:.58em;font-weight:700;opacity:.8;text-decoration-line:line-through;text-decoration-thickness:2px;margin-inline-end:6px;white-space:nowrap}.offre{margin:8px 2px 0;font-size:13px;line-height:1.45;font-weight:700;color:light-dark(#b45309,#fbbf24)}.offre span{display:block;margin-top:2px;font-size:13.5px}.pback{justify-self:start;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:7px 14px 7px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--brand2);font-weight:700;font-size:15px;text-decoration:none}.pback svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
 </head>
 <body>
 <div id="inst" hidden role="region" aria-label="Installer l'application"><div class="ib">
@@ -92,6 +93,7 @@ html:not([data-theme=light]) .qmi{background:rgba(37,211,102,.12);border-color:r
  <button type="button" class="ix" id="instX" aria-label="Fermer">×</button>
 </div><div class="is" id="instS" hidden></div></div>
 <div class="w">
+ <a class="pback" href="./" onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return false}}catch(e){}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Précédent</a>
  <div class="hero">
   <img src="img/logo.png" alt="Objectif EAP, médecins, pharmaciens et chirurgiens-dentistes" width="640" height="556">
   <h1>Préparez l'EAP <em>avec méthode</em></h1>
