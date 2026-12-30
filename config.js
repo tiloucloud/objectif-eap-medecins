@@ -10,6 +10,12 @@ window.EAP_CFG = {
   "prix_note": "Prix de lancement : 13 mois d'accès, mises à jour comprises",
   "whatsapp": "212777761058",
   "whatsapp_affiche": "",
+  "email": "contact@objectif-eap.work",
+  "youtube": "",
+  "facebook": "https://web.facebook.com/profile.php?id=61597938026360",
+  "instagram": "",
+  "tiktok": "",
+  "pied_whatsapp": false,
   "api": "https://script.google.com/macros/s/AKfycbxfA-fzzkNQLYWND9Wy8vA0RPk7BGLFnPWaX7-ziYrG6dTfltT_BO4w_euc1cbSzg0XpA/exec",
   "lancement": true
 };
